@@ -3,6 +3,7 @@ import Header from '../componends/Header'
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllRecipes } from '../redux/Slices/recipesSlice';
 import { Button, Card } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 function AllRecipes() {
     const { loading, recipes, error } = useSelector(state => state.recipesReducer)
@@ -28,7 +29,8 @@ function AllRecipes() {
                                             <Card.Body>
                                                 <Card.Title>{item.name}</Card.Title>
                                                 <h5>cuisine : {item.cuisine}</h5>
-                                                <Button variant="primary">DELETE</Button>
+                                                <Link to={`/View/${item.id}`} className='btn btn-warning mt-3'>View More</Link>
+
                                             </Card.Body>
                                         </Card>
                                     </div>

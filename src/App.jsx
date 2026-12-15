@@ -16,7 +16,7 @@ function App() {
     <>
       <Routes>
         <Route path='/' element={<AllRecipes />} />
-        <Route path='/View' element={<View />} />
+        <Route path='/View/:id' element={<View />} />
         <Route path='/Wishlist' element={<Wishlist />} />
       </Routes>
     </>

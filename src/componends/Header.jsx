@@ -15,7 +15,7 @@ export default function Header() {
                                 <input type="text" className='form-control me-5' placeholder='Search Your recipe' />
                             </Nav.Item>
                             <Link to={'/'} className='ms-5 me-5 text-decoration-none'>Home</Link>
-                            <Link to={'/'} className='text-decoration-none'>ADD Recipes</Link>
+                            <Link to={'/Wishlist'} className='text-decoration-none'>Wishlist</Link>
                         </Nav>
                     </Navbar.Collapse>
                 </Container>
