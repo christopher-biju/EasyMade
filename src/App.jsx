@@ -9,6 +9,7 @@ import AllRecipes from './pages/AllRecipes'
 import Wishlist from './pages/Wishlist'
 import View from './pages/View'
 import Footer from './componends/Footer'
+import Pnf from './pages/Pnf'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,6 +20,7 @@ function App() {
         <Route path='/' element={<AllRecipes />} />
         <Route path='/View/:id' element={<View />} />
         <Route path='/Wishlist' element={<Wishlist />} />
+        <Route path='/*' element={<Pnf />} />
       </Routes>
       <Footer/>
     </>
