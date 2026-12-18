@@ -8,6 +8,7 @@ import { Route, Routes } from 'react-router-dom'
 import AllRecipes from './pages/AllRecipes'
 import Wishlist from './pages/Wishlist'
 import View from './pages/View'
+import Footer from './componends/Footer'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -19,6 +20,7 @@ function App() {
         <Route path='/View/:id' element={<View />} />
         <Route path='/Wishlist' element={<Wishlist />} />
       </Routes>
+      <Footer/>
     </>
   )
 }

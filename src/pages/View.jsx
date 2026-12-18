@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import Header from '../componends/Header'
 import { Button } from 'react-bootstrap'
@@ -37,39 +38,48 @@ function View() {
         }
     }
     return (
-        <>
+        <div className='bg-light min-vh-100'>
             <Header />
-            <div className='container mt-5 mb-5'>
+            <div className='container pt-5 pb-5'>
                 <div className='d-flex justify-content-end mb-5'>
-                    <Button onClick={handleWishlist} variant="info">Add to wishlist</Button>
+                    <Button onClick={handleWishlist} variant="info" className='fw-semibold px-4 py-2 shadow-sm rounded-3'>Add to Wishlist</Button>
                 </div>
-                <div className="row">
-                    <div className="col-lg-6">
-                        <img
-                            className='img-fluid mx-auto d-block mb-5'
-                            style={{ height: '590px', width: '600px', objectFit: 'contain' }}
-                            src={rRecipe?.image}
-                            alt={rRecipe?.name || "recipe"}
-                        />
+                <div className="row bg-white shadow-sm rounded-4 p-4 g-4">
+                    <div className="col-lg-5 d-flex align-items-start justify-content-center">
+                        <img className='img-fluid rounded-4' style={{ height: '450px', width: '100%', objectFit: 'cover' }} src={rRecipe?.image} alt={rRecipe?.name || "recipe"} />
                     </div>
-                    <div className="col-lg-6">
-                        <h2 className='fw-bold'>{rRecipe?.name}</h2>
-                        <h3 className='fw-bold my-3'>Cuisine :- <span className='fs-4 fw-normal'>{rRecipe?.cuisine}</span></h3>
-                        <h4 className='fw-bold my-3'>Ingredients :- <span className='fs-5 fw-normal'>{rRecipe?.ingredients?.join(', ')}</span></h4>
-                        <div>
-                            <h4 className='fw-bold'>Instructions :-</h4>
-                            <ol className='fs-5'>
+                    <div className="col-lg-7">
+                        <h2 className='fw-bold text-dark mb-4'>{rRecipe?.name}</h2>
+                        <h5 className='fw-bold mb-3'>Cuisine:<span className='fs-5 fw-normal text-secondary ms-2'>{rRecipe?.cuisine}</span></h5>
+                        <div className='mb-4'>
+                            <h5 className='fw-bold mb-2'>Ingredients:</h5>
+                            <p className='fs-6 text-secondary lh-lg'>{rRecipe?.ingredients?.join(', ')}</p>
+                        </div>
+                        <div className='mb-4'>
+                            <h5 className='fw-bold mb-3'>Instructions:</h5>
+                            <ol className='text-secondary lh-lg ps-4'>
                                 {rRecipe?.instructions?.map((step, index) => (
-                                    <li key={index} className='mb-2'>{step}</li>
+                                    <li key={index} className='mb-2'>
+                                        {step}
+                                    </li>
                                 ))}
                             </ol>
                         </div>
-                        <h4 className='fw-bold my-3'>Time : <span className='fs-5 fw-normal'>{rRecipe?.prepTimeMinutes + rRecipe?.cookTimeMinutes} Minutes</span></h4>
-                        <h4 className='fw-bold mb-3'>Difficulty : <span className='fs-5 fw-normal'>{rRecipe?.difficulty}</span></h4>
+                        <hr />
+                        <div className='row mt-3'>
+                            <div className='col-md-6 mb-3'>
+                                <h6 className='fw-bold'>Preparation & Cooking Time</h6>
+                                <p className='text-secondary fs-6'>{rRecipe?.prepTimeMinutes + rRecipe?.cookTimeMinutes} Minutes</p>
+                            </div>
+                            <div className='col-md-6 mb-3'>
+                                <h6 className='fw-bold'>Difficulty</h6>
+                                <p className='text-secondary fs-6'>{rRecipe?.difficulty}</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     )
 }
 
