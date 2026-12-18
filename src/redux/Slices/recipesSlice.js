@@ -17,9 +17,11 @@ const recipesSlice = createSlice({
         error: ""
     },
     reducers: {
-
+        searchRecipe: (state, action) => {
+            state.recipes = state.filterRecipes.filter(item => item.name.toLowerCase().includes(action.payload.toLowerCase()))
+        }
     },
-    extraReducers: (builder)=>{
+    extraReducers: (builder) => {
         builder.addCase(getAllRecipes.fulfilled, (state, action) => {
             state.loading = false
             state.recipes = action.payload
@@ -40,5 +42,5 @@ const recipesSlice = createSlice({
         })
     }
 })
-
+export const { searchRecipe } = recipesSlice.actions
 export default recipesSlice.reducer

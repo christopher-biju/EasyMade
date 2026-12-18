@@ -14,7 +14,7 @@ function AllRecipes() {
     }, [])
     return (
         <div>
-            <Header />
+            <Header insiderecipes />
             {
                 loading ?
                     <div className='mt-5'><h6 className='text-center'>Loading...</h6></div>
